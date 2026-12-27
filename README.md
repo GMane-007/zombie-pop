@@ -17,3 +17,8 @@ so installed copies pick up the new version.
 
 A first-person version for two phones on the same Wi-Fi lives in [`coop/`](coop/). See
 [coop/README.md](coop/README.md) for how to run it on a home server.
+
+## Zombie Pop Top-Down
+
+A top-down arena version with a joystick and auto lock-on lives in [`topdown/`](topdown/).
+Play: https://gmane-007.github.io/zombie-pop/topdown/
