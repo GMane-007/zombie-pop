@@ -12,3 +12,8 @@ Chrome, then ⋮ → Install app. It works offline once installed.
 
 Updating: when you change `index.html`, bump the version in `sw.js` (`zombie-pop-v1` → `zombie-pop-v2`)
 so installed copies pick up the new version.
+
+## Zombie Pop Co-op (first person, 2 players)
+
+A first-person version for two phones on the same Wi-Fi lives in [`coop/`](coop/). See
+[coop/README.md](coop/README.md) for how to run it on a home server.
