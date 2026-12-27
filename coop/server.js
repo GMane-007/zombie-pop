@@ -130,6 +130,11 @@ const server = http.createServer((req, res) => {
   });
 });
 server.on('upgrade', upgrade);
+server.on('error', e => {
+  if (e.code === 'EADDRINUSE') console.log('\n  Port ' + PORT + ' is already used by something else on this device.\n  Try another one:  PORT=' + (PORT + 1) + ' node server.js\n');
+  else console.log('\n  The server could not start: ' + e.message + '\n');
+  process.exit(1);
+});
 server.listen(PORT, () => {
   // Android (Termux) often refuses to list network addresses, so don't let that stop the server
   let ips = []; try { ips = Object.values(os.networkInterfaces()).flat().filter(a => a && (a.family === 'IPv4' || a.family === 4) && !a.internal).map(a => a.address); } catch { }
