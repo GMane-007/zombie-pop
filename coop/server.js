@@ -131,9 +131,12 @@ const server = http.createServer((req, res) => {
 });
 server.on('upgrade', upgrade);
 server.listen(PORT, () => {
-  const ips = Object.values(os.networkInterfaces()).flat().filter(a => a && a.family === 'IPv4' && !a.internal).map(a => a.address);
+  // Android (Termux) often refuses to list network addresses, so don't let that stop the server
+  let ips = []; try { ips = Object.values(os.networkInterfaces()).flat().filter(a => a && (a.family === 'IPv4' || a.family === 4) && !a.internal).map(a => a.address); } catch { }
   console.log('\n  🎃 Zombie Pop Co-op is running!\n');
   console.log('  Open this on both phones (same Wi-Fi):');
-  (ips.length ? ips : ['localhost']).forEach(ip => console.log('    http://' + ip + ':' + PORT));
+  if (ips.length) ips.forEach(ip => console.log('    http://' + ip + ':' + PORT));
+  else console.log('    http://THIS-DEVICE-IP:' + PORT + '\n    (find the IP in this device\'s Wi-Fi settings, e.g. 192.168.1.23)');
+  console.log('  On this same device you can also use http://localhost:' + PORT);
   console.log('\n  Press Ctrl+C to stop.\n');
 });
