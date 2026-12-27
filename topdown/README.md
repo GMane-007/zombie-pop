@@ -36,3 +36,10 @@ PORT=8082 node server.js
 ```
 Open `http://SERVER-IP:8082` on both phones (type `http://`). Co-op (8081) and Top-Down (8082) can run at the same time;
 start each in its own Termux session (swipe in from the left → New session).
+
+## Extras
+- **Pick-ups** drop at random from popped zombies (bosses always drop two; drops get a little likelier when you're low on hearts): ❤️ heart, 🎃 triple pumpkins (10 s), 🫧 bubble shield (8 s), 👟 speed (8 s), candy corn = extra bomb. They blink and vanish after 14 s.
+- **Night levels** (levels 3, 7, 10, the Werewolf, 14 and Frankenstein; every third Horde wave): you only see around the kids, pumpkins and blasts, and zombie eyes glow.
+- **Weather** to match each field: falling leaves, rain, fog, snow, desert wind, and a thunderstorm for Frankenstein.
+- **Werewolf** howls and calls two mini werewolves every 6–8 seconds (up to 4 at once).
+- **Frankenstein** calls lightning: yellow warning circles appear, then bolts strike a moment later. Get out of the circle! Lightning hurts zombies too.
