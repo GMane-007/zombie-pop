@@ -162,7 +162,7 @@ function sim(dt){
    const k=z.k?5:3;z.x-=dx/d*k;z.y-=dy/d*k;z.stun=z.k?.9:.5;if(hearts<=0){mode='over';setTimeout(showOver,800)}}}
  for(let i=0;i<zs.length;i++)for(let j=i+1;j<zs.length;j++){const a=zs[i],b=zs[j],dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy),m=.33*(a.s+b.s);if(d>0&&d<m){const p=(m-d)/2/d;a.x-=dx*p;a.y-=dy*p;b.x+=dx*p;b.y+=dy*p}}
  // pumpkins: fly, bend a little toward their zombie, burst on a hit
- for(const p of pk){(p.tr=p.tr||[]).push([p.x,p.y]);if(p.tr.length>8)p.tr.shift();
+ for(const p of pk){(p.tr=p.tr||[]).push([p.x,p.y]);if(p.tr.length>24)p.tr.shift();
   if(p.t&&!p.t.dead&&!(p.t.k===3&&p.t.lt>0)){const dx=p.t.x-p.x,dy=p.t.y-p.y,d=hyp(dx,dy)||1;p.vx+=(dx/d*20-p.vx)*Math.min(1,dt*3);p.vy+=(dy/d*20-p.vy)*Math.min(1,dt*3)}
   p.x+=p.vx*dt;p.y+=p.vy*dt;p.d+=20*dt;p.a+=dt*10;if(p.d>30){p.dead=1;boom(p.x,p.y,.3,.5)}
   for(const z of zs)if(!p.dead&&!z.dead&&hyp(p.x-z.x,p.y-z.y)<.42*z.s+.15&&z.jy<.4){p.dead=1;hitZ(z)}}
@@ -266,7 +266,7 @@ function world(){const list=[];
  for(const p of props){const[x,y]=P(p.x,p.y);if(x<-60||x>W+60||y<-60||y>H+90)continue;list.push({d:p.y,f:()=>em(p.e,x,y-p.s*MS*.35,p.s*MS*.8)})}
  for(const z of zs){const[sx,sy]=P(z.x,z.y),s=1.7*z.s*MS;if(sx<-s||sx>W+s||sy<-s*.2||sy>H+s*1.4)continue;list.push({d:z.y,f:()=>drawZ(z,sx,sy,s)})}
  list.push({d:py,f:()=>{const[sx,sy]=P(px,py);kid(sx,sy,1.5*MS)}});
- for(const p of pk)list.push({d:p.y,f:()=>{const tr=p.tr||[],n=tr.length;for(let i=0;i<n;i++){const[tx,ty]=tr[i],[x,y]=P(tx,ty,p.h),a=(i+1)/n;ctx.globalAlpha=a*.55;el(i%2?'#ffd27a':'#ff9a2e',x,y,Math.max(1.5,.18*a*MS),Math.max(1.5,.18*a*MS))}ctx.globalAlpha=1;
+ for(const p of pk)list.push({d:p.y,f:()=>{const tr=p.tr||[],n=tr.length;if(n>1){ctx.lineCap='round';for(let i=1;i<n;i++){const a=i/n,[x1,y1]=P(tr[i-1][0],tr[i-1][1],p.h),[x2,y2]=P(tr[i][0],tr[i][1],p.h);ctx.globalAlpha=a*.35;ln('#ff9a2e',Math.max(3,.42*a*MS),x1,y1,x2,y2);ctx.globalAlpha=a*.8;ln('#ffe39a',Math.max(1.5,.16*a*MS),x1,y1,x2,y2)}ctx.globalAlpha=1}
   const[sx,sy]=P(p.x,p.y);el('rgba(0,0,0,.2)',sx,sy,.18*MS,.07*MS);const[x,y]=P(p.x,p.y,p.h);em('🎃',x,y,.45*MS,p.a)}});
  for(const b of bm)list.push({d:b.y,f:()=>{const[sx,sy]=P(b.x,b.y),[x,y]=P(b.x,b.y,b.h),s=.6*MS;el('rgba(0,0,0,.25)',sx,sy,s*.35,s*.12);if(b.t>1.4&&Math.sin(time*30)>0){ctx.globalAlpha=.6;el('#fff6c0',x,y,s*.6,s*.6);ctx.globalAlpha=1}candy(x,y,s,b.rot);el('#ffe14a',x,y-s*.55,Math.max(2,s*.08),Math.max(2,s*.08))}});
  for(const q of parts)list.push({d:q.y+.01,f:()=>drawPart(q)});
