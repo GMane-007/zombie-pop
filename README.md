@@ -22,3 +22,7 @@ A first-person version for two phones on the same Wi-Fi lives in [`coop/`](coop/
 
 A top-down arena version with a joystick and auto lock-on lives in [`topdown/`](topdown/).
 Play: https://gmane-007.github.io/zombie-pop/topdown/
+
+## Zombie Pop: Zombie King (two phones, survivor vs king)
+
+A first-person haunted house for one phone and a top-down "zombie king" map for the other. Lives in [`king/`](king/).
