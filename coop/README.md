@@ -50,7 +50,8 @@ The phone that starts picks the level (or Horde). Hearts are shared; there are 5
 
 ## What's in the game
 
-- 16 levels and 4 bosses: shielded Mini Boss, crowned Zombie Boss (fast), Werewolf (leaps sideways to dodge), Frankenstein (lightning rush every 10 hits)
+- 23 levels and 5 bosses: shielded Mini Boss, crowned Zombie Boss (fast), Werewolf (leaps sideways to dodge), Frankenstein (lightning rush every 10 hits), Vampire (every 5 hits he turns into a cloud of bats that pumpkins pass through, flies to a new spot and lets out little bats; bats that reach you flap in your face but don't take a heart)
+- Final level, **Monster Party**: the Werewolf, Frankenstein and the Vampire all come at once
 - Hits knock off arms and legs; limbs, heads and goo stay on the grass for a while; pumpkins have trails and explode with a flash
 - **Horde mode**: endless waves that get faster, with mini bosses mixed in; a heart back every 30 points; best score saved on each phone
 - Progress and best score are saved on each phone separately
