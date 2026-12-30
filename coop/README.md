@@ -52,7 +52,8 @@ The phone that starts picks the level (or Horde). Hearts are shared; there are 5
 
 - 23 levels and 5 bosses: shielded Mini Boss, crowned Zombie Boss (fast), Werewolf (leaps sideways to dodge), Frankenstein (lightning rush every 10 hits), Vampire (every 5 hits he turns into a cloud of bats that pumpkins pass through, flies to a new spot and lets out little bats; bats that reach you flap in your face but don't take a heart)
 - **Every level is different**: tiny zombies, chunky zombies, conga lines, foggy nights, lights out (flashlight), wiggly zombies, stampedes and a candy corn party (3 bombs)
-- **Golden zombie** ✨ sneaks into each level: pop it to get a heart back (up to 5)
+- **Golden zombie** ✨ sneaks into each level: it's twice as fast and cartwheels out of the way of the first pumpkin. Pop it for a prize: 🌟 super pumpkins that go through zombies (8 s), ❄️ freeze (5 s), 🫧 bubble shield (blocks one hit) or ❤️ an extra heart
+- **Stars**: ⭐⭐⭐ for no hits, ⭐⭐ for one hit, ⭐ for finishing. Best stars show on the level picker
 - **Pop tracker**: 🎃 your pops (and 💗 your friend's), 🔥 combo for quick pops, the next boss countdown, and all-time pops saved on the phone
 - Final level, **Monster Party**: the Werewolf, Frankenstein and the Vampire all come at once
 - Hits knock off arms and legs; limbs, heads and goo stay on the grass for a while; pumpkins have trails and explode with a flash
